@@ -1,0 +1,44 @@
+<h1>Admin Dashboard</h1>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= userCount %></div>
+    <div class="stat-label">Total Users</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= noteCount %></div>
+    <div class="stat-label">Total Notes</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Recent Activity</h2>
+  <% if (recentActivity.length === 0) { %>
+    <p class="empty-state">No activity recorded yet.</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recentActivity.forEach(log => { %>
+          <tr>
+            <td><%= new Date(log.createdAt).toLocaleString() %></td>
+            <td><%= log.actor ? log.actor.username : '(anonymous)' %></td>
+            <td><code><%= log.action %></code></td>
+            <td><%= log.targetType ? `${log.targetType}:${log.targetId}` : '' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="admin-links">
+  <a href="/admin/users" class="btn btn-secondary">Manage Users</a>
+</div>

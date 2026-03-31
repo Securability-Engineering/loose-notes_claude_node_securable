@@ -1,0 +1,41 @@
+{
+  "name": "loose-notes",
+  "version": "1.0.0",
+  "description": "Loose Notes — a secure multi-user note-taking application",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --forceExit --detectOpenHandles",
+    "test:coverage": "jest --coverage --forceExit"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "connect-flash": "0.1.1",
+    "csrf-sync": "4.0.3",
+    "ejs": "3.1.10",
+    "express": "4.21.2",
+    "express-ejs-layouts": "2.5.1",
+    "express-rate-limit": "7.5.0",
+    "express-session": "1.19.0",
+    "express-validator": "7.3.1",
+    "helmet": "8.0.0",
+    "method-override": "3.0.0",
+    "multer": "1.4.5-lts.1",
+    "nodemailer": "8.0.4",
+    "passport": "0.7.0",
+    "passport-local": "1.0.0",
+    "sequelize": "6.37.8",
+    "sqlite3": "5.1.7",
+    "uuid": "11.1.0",
+    "winston": "3.19.0"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "nodemon": "3.1.0",
+    "supertest": "6.3.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

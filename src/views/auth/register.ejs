@@ -1,0 +1,36 @@
+<div class="card form-card">
+  <h1>Create Account</h1>
+  <form method="POST" action="/auth/register">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username"
+             required minlength="3" maxlength="64"
+             pattern="[a-zA-Z0-9_.\-]+" title="Letters, numbers, underscores, hyphens, dots" />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email"
+             required maxlength="254" />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password"
+             required minlength="8" />
+      <small>At least 8 characters, one uppercase letter, one number.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword"
+             autocomplete="new-password" required minlength="8" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+  </form>
+
+  <p class="form-footer"><a href="/auth/login">Already have an account?</a></p>
+</div>
